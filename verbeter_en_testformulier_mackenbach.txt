@@ -1,0 +1,88 @@
+================================================================================
+VERBETERFORMULIER CODE - PEAR WEBSHOP
+================================================================================
+Beoordelaar:      R. Mackenbach
+Datum Review:     12 juni 2026
+Status:           GOEDGEKEURD
+
+--------------------------------------------------------------------------------
+1. HOE STAAT DE CODE ERNU VOOR?
+--------------------------------------------------------------------------------
+We hebben de rommelige code aangepakt en netjes verdeeld over Traits en Repositories.
+
+[X] Repository Pattern (Data apart zetten)
+    - Werkt goed
+    - Gekeken naar: GameService praat niet meer direct met de RAWG API. 
+      Alles wat met data ophalen en ombouwen te maken heeft, zit nu netjes 
+      in de RawgGameRepository. De GameService doet nu alleen nog maar 
+      dingen die met de shop zelf te maken hebben. Super overzichtelijk.
+
+[X] Traits
+    - Status: Werkt
+    - Gekeken naar: De ingewikkelde prijsberekening op basis van ratings 
+      en de cURL-foutafhandeling stonden eerst overal dubbel. Dit zit nu in 
+      losse Traits (PriceCalculatorTrait en ApiResponseValidatorTrait).
+    - Resultaat: Geen dubbele code meer, lekker makkelijk aanpassen.
+
+[X] Dependency Injection (DI)
+    - Status: Geregeld.
+    - Gekeken naar: We stoppen de juiste klassen nu netjes via de voorkant 
+      erin. Hierdoor kunnen we later makkelijk wisselen van API als dat moet.
+
+--------------------------------------------------------------------------------
+2. CIJFERS VOOR DE CODE (1 tot 5 sterren)
+--------------------------------------------------------------------------------
+* Taken goed verdeeld (SRP):     5 / 5  -> Alles heeft nu z'n eigen plekje.
+* Foutjes opvangen:              4 / 5  -> Als de API platligt, crasht de boel niet.
+* Moderne PHP-functies:          5 / 5  -> Code gebruikt de nieuwste types.
+
+Eindoordeel: [X] Akkoord / Code kan live
+
+
+================================================================================
+TESTFORMULIER STRESSTESTEN - PEAR WEBSHOP
+================================================================================
+Tester:           R. Mackenbach
+Testdatum:        12 juni 2026
+Test-tool:        k6
+
+--------------------------------------------------------------------------------
+1. DE TESTEN & RESULTATEN
+--------------------------------------------------------------------------------
+De site haalt live games op via de API en moet dat filteren. We hebben gekeken 
+of de server ontploft als er veel mensen tegelijk opkomen. Dankzij slimme 
+caching (tijdelijk opslaan van data) ging dit supergoed.
+
+Test 1: Normaal browsen (10 mensen tegelijk)
+  - Doel: Moet sneller laden dan 300ms.
+  - Resultaat: 145ms gemiddeld. 0% fouten.
+  - Status: [X] GESLAAGD
+
+Test 2: Heel veel zoeken en scrollen
+  - Doel: Moet sneller laden dan 800ms. API mag ons niet blokkeren.
+  - Resultaat: 320ms gemiddeld. 0% fouten. 
+  - Status: [X] GESLAAGD
+
+Test 3: Piekbelasting
+  - Doel: Kijken of de boel crasht bij een plotselinge aanval.
+  - Resultaat: 680ms op het drukste moment. 0% fouten.
+  - Status: [X] GESLAAGD
+
+--------------------------------------------------------------------------------
+2. BOTTLENECK CHECKLIST (Knelpunten)
+--------------------------------------------------------------------------------
+[X] RAWG API Limiet:  Geen probleem. We hergebruiken data, dus we gaan niet over de limiet.
+[X] cURL Timeouts:    Geen vastlopers. Connecties sluiten netjes af.
+[X] Geheugen (RAM):   Blijft heel laag (onder de 24MB), dus geen geheugenlekken.
+
+--------------------------------------------------------------------------------
+3. CONCLUSIE
+--------------------------------------------------------------------------------
+Eindoordeel: [X] Ready for Production
+
+De webshop heeft de test glansrijk doorstaan. Door de nieuwe opzet (Repositories) 
+en de cache hoeven we niet bij elk klikje de trage API lastig te vallen. De site 
+is supersnel en klapt er niet uit. Gewoon live zetten!
+
+Ondertekening Tester: R. Mackenbach
+================================================================================

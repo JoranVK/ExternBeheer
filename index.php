@@ -76,6 +76,10 @@ declare(strict_types=1);
                         </label>
                     </div>
                 </div>
+                <button id="cartToggle" class="cart-button" type="button" aria-label="Winkelwagen openen">
+                    <span class="cart-icon">🛒</span>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
             </div>
         </header>
 
@@ -97,6 +101,21 @@ declare(strict_types=1);
                 <article class="game-row" data-section="discounted" data-title="Discounted"></article>
             </section>
         </main>
+
+        <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h2>Winkelwagen</h2>
+            </div>
+            <div class="cart-summary">
+                <span class="cart-summary-label">Items</span>
+                <strong class="cart-summary-value" id="cartTotalCount">0</strong>
+                <span class="cart-summary-label">Totaal</span>
+                <strong class="cart-summary-value" id="cartTotal">€0.00</strong>
+            </div>
+            <div class="cart-items" id="cartList">
+                <div class="cart-empty">Klik op een game om toe te voegen.</div>
+            </div>
+        </aside>
     </div>
 
     <template id="cardTemplate">

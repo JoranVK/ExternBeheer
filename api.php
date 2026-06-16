@@ -33,7 +33,10 @@ try {
 
     if ($endpoint === 'search') {
         $term = trim((string) ($_GET['search'] ?? ($_GET['q'] ?? '')));
-        echo json_encode(['results' => $term !== '' ? $service->searchGames($term, $filters)['results'] : []], JSON_THROW_ON_ERROR);
+        $page = (int) ($_GET['page'] ?? 1);
+        $pageSize = (int) ($_GET['page_size'] ?? 30);
+
+        echo json_encode($term !== '' ? $service->searchGames($term, $page, $pageSize, $filters) : ['results' => []], JSON_THROW_ON_ERROR);
         exit;
     }
 
